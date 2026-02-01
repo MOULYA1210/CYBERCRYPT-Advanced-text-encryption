@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCrypt - Advanced Text Encryption</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">CyberCrypt</div>
+  <ul class="nav-links">
+    <li><a href="#encrypt">Encrypt</a></li>
+    <li><a href="#decrypt">Decrypt</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Secure Your Words, Protect Your Secrets</h1>
+    <p>CyberCrypt allows you to encrypt and decrypt text using AES, DES, and RSA—all in your browser. No server, no risk.</p>
+    <a href="#encrypt" class="btn-primary">Start Encrypting</a>
+  </div>
+</header>
+
+<!-- Tabs -->
+<section class="section">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('encrypt', this)">Encrypt</button>
+    <button class="tab-btn" onclick="openTab('decrypt', this)">Decrypt</button>
+  </div>
+
+  <!-- Encrypt -->
+  <div id="encrypt" class="tab-content active">
+    <div class="card">
+      <h2>🔐 Encrypt Your Text</h2>
+      <p>Choose an algorithm, enter your text and key, and encrypt instantly.</p>
+
+      <div class="form-group">
+        <label>Text to Encrypt</label>
+        <textarea id="plainText" placeholder="Enter your secret message..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Select Algorithm</label>
+        <select id="algorithm">
+          <option value="AES">AES 🔒</option>
+          <option value="DES">DES 🔑</option>
+          <option value="RSA">RSA 🛡️</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Key / Password</label>
+        <input type="text" id="encryptKey" placeholder="Enter your key...">
+      </div>
+
+      <button id="encryptBtn" class="btn-primary">Encrypt Now</button>
+
+      <div class="form-group">
+        <label>Encrypted Text</label>
+        <textarea id="encryptedText" readonly></textarea>
+        <button onclick="copyText('encryptedText')" class="btn-secondary">Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decrypt -->
+  <div id="decrypt" class="tab-content">
+    <div class="card">
+      <h2>🔓 Decrypt Text</h2>
+      <p>Paste your encrypted text and use the correct key to decrypt it.</p>
+
+      <div class="form-group">
+        <label>Encrypted Text</label>
+        <textarea id="cipherText" placeholder="Paste encrypted text here..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Select Algorithm</label>
+        <select id="decAlgorithm">
+          <option value="AES">AES 🔒</option>
+          <option value="DES">DES 🔑</option>
+          <option value="RSA">RSA 🛡️</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Key / Password</label>
+        <input type="text" id="decryptKey" placeholder="Enter key...">
+      </div>
+
+      <button id="decryptBtn" class="btn-secondary">Decrypt Now</button>
+
+      <div class="form-group">
+        <label>Decrypted Text</label>
+        <textarea id="decryptedText" readonly></textarea>
+        <button onclick="copyText('decryptedText')" class="btn-secondary">Copy Text</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tips Section -->
+<section id="tips" class="section">
+  <h2 class="section-title">💡 Tips & Best Practices</h2>
+  <div class="card about-card">
+    <ul>
+      <li>Use long and complex keys for stronger encryption.</li>
+      <li>Never share your key with anyone.</li>
+      <li>AES is recommended for large messages.</li>
+      <li>RSA is ideal for secure key exchange.</li>
+      <li>Always backup your encrypted text securely.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+  <h2 class="section-title">About CyberCrypt</h2>
+  <div class="card about-card">
+    <p>CyberCrypt is a client-side text encryption tool for securing sensitive messages. Use AES, DES, or RSA to encrypt and decrypt without sending your data to a server.</p>
+    <p>Keep your secrets safe and explore encryption safely in your browser.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 CyberCrypt | Built by MOULYA | <a href="https://github.com/MOULYA1210">GitHub</a></p>
+</footer>
+
+<!-- CryptoJS Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
